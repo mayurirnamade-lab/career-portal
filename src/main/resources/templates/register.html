@@ -1,0 +1,109 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #dbeafe, #fbcfe8);
+        }
+
+        .box {
+            width: 350px;
+            margin: 80px auto;
+            padding: 30px;
+            background: white;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+
+    <script>
+        function toggleFields() {
+            var role = document.getElementById("role").value;
+
+            if (role === "candidate") {
+                document.getElementById("candidateFields").style.display = "block";
+                document.getElementById("companyFields").style.display = "none";
+            } else {
+                document.getElementById("candidateFields").style.display = "none";
+                document.getElementById("companyFields").style.display = "block";
+            }
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Choose Your Role</h2>
+
+    <form action="/register" method="post">
+
+        <!-- Role Selection -->
+        <select id="role" name="role" onchange="toggleFields()">
+            <option value="candidate">Register as Candidate</option>
+            <option value="company">Register as Company</option>
+        </select>
+
+        <!-- Common Fields -->
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+
+        <!-- Candidate Fields -->
+        <div id="candidateFields">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="mobile" placeholder="Mobile Number" required>
+
+            <select name="experience" required>
+                <option value="">Select Experience</option>
+                <option>Fresher</option>
+                <option>Experienced</option>
+            </select>
+        </div>
+
+        <!-- Company Fields -->
+        <div id="companyFields" class="hidden">
+            <input type="text" name="companyName" placeholder="Company Name">
+            <input type="text" name="industry" placeholder="Industry">
+            <input type="text" name="companyPhone" placeholder="Company Phone">
+
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+    // Page load la default candidate fields disel
+    toggleFields();
+</script>
+
+</body>
+</html>
+```
+

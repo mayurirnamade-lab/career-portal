@@ -1,0 +1,84 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jobs</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #dbeafe, #fbcfe8);
+        }
+
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        .job-card {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    Career Portal - Jobs
+
+    <a href="/add-job" style="float:right; color:white; margin-left:15px;">+ Add Job</a>
+    <a href="/jobs/applied" style="float:right; color:white;">My Applications</a>
+</div>
+
+<div class="container">
+
+    <h2>Available Job Openings</h2>
+
+    <div th:if="${#lists.isEmpty(jobs)}">
+        <h3>No Jobs Available 😔</h3>
+    </div>
+
+    <div th:each="job : ${jobs}" class="job-card">
+
+        <div class="title" th:text="${job.title}">Job Title</div>
+        <div th:text="'Company: ' + ${job.company}">Company</div>
+        <div th:text="'Location: ' + ${job.location}">Location</div>
+        <div th:text="'Salary: ' + ${job.salary}">Salary</div>
+        <div th:text="'Posted on: ' + ${job.createdAt}">Date</div>
+
+        <br>
+
+        <a th:href="@{'/apply/' + ${job.id}}">
+            <button class="btn">Apply Now</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

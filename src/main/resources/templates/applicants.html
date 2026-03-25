@@ -1,0 +1,66 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Applicants</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #dbeafe, #fbcfe8);
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Applicants List</h2>
+
+    <!-- No Applicants -->
+    <div th:if="${#lists.isEmpty(applications)}">
+        <h3>No Applicants Yet 😔</h3>
+    </div>
+
+    <!-- Applicants Data -->
+    <div th:each="app : ${applications}" class="card">
+
+        <div th:text="'Job: ' + ${app.job.title}">Job Title</div>
+        <div th:text="'Candidate: ' + ${app.user.username}">Candidate Name</div>
+        <div th:text="'Email: ' + ${app.user.email}">Email</div>
+
+        <br>
+
+        <a th:href="@{'/download/' + ${app.id}}">
+            <button class="btn">Download Resume</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

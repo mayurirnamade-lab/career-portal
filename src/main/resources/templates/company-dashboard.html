@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Company Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #dbeafe, #fbcfe8);
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Company Dashboard</h2>
+
+    <!-- Company Info -->
+    <div class="card">
+        <h3>Company Profile</h3>
+
+        <div>Name:
+            <span th:text="${company != null ? company.name : 'N/A'}"></span>
+        </div>
+
+        <div>Email:
+            <span th:text="${company != null ? company.email : 'N/A'}"></span>
+        </div>
+
+        <div>Phone:
+            <span th:text="${company != null ? company.phone : 'N/A'}"></span>
+        </div>
+
+        <div>Industry:
+            <span th:text="${company != null ? company.industry : 'N/A'}"></span>
+        </div>
+    </div>
+
+    <!-- Posted Jobs -->
+    <div class="card">
+        <h3>Your Posted Jobs</h3>
+
+        <div th:each="job : ${jobs}">
+            <div th:text="${job.title}"></div>
+            <div th:text="${job.location}"></div>
+            <div th:text="${job.createdAt}"></div>
+
+            <a th:href="@{'/applicants/' + ${job.id}}">
+                <button class="btn">View Applicants</button>
+            </a>
+
+            <hr>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

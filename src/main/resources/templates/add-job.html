@@ -1,0 +1,65 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Job</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #dbeafe, #fbcfe8);
+        }
+
+        .box {
+            width: 400px;
+            margin: 80px auto;
+            padding: 30px;
+            background: white;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 8px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Add New Job</h2>
+
+    <form action="/company/add-job" method="post">
+
+        <input type="text" name="title" placeholder="Job Title" required>
+
+
+        <input type="text" name="location" placeholder="Location" required>
+
+        <input type="number" name="salary" placeholder="Salary" required>
+
+        <textarea name="description" placeholder="Job Description" required></textarea>
+
+        <button type="submit">Post Job</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+```
+
